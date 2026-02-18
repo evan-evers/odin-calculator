@@ -1,6 +1,7 @@
 body {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }
 
 .main {
@@ -11,4 +12,30 @@ body {
 
 .calculator {
     display: flex;
+    justify-content: left;
+}
+
+.op-column {
+    display: flex;
+    flex-direction: column;
+    margin-left: 25px;
+}
+
+.number-row {
+    display: flex;
+    justify-content: right;
+}
+
+.display {
+    display: flex;
+    justify-content: left;
+}
+
+h2 {
+    margin-right: 10px;
+}
+
+button {
+    width: 50px;
+    height: 50px;
 }

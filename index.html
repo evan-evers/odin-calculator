@@ -7,11 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="main">
-        <h1>CALCULATOR</h1>
+    <h1>CALCULATOR</h1>
 
+    <div class="main">
         <div class = "display">
-            <p>Display!</p>
+            <h2 class="operand-left">Enter values</h2>
+            <h2 class="operator"></h2>
+            <h2 class="operand-right"></h2>
         </div>
 
         <div class = "calculator">
@@ -33,10 +35,10 @@
                 </div>
                 <div class = 'number-row'>
                     <button>0</button>
-                    
+                    <button>C</button>
                 </div>
             </div>
-            <div class = 'op-row'>
+            <div class = 'op-column'>
                 <button>+</button>
                 <button>-</button>
                 <button>*</button>
@@ -48,28 +50,46 @@
 
     <script>
 
-        let operandLeft = 0;
-        let operator = "+";
-        let operandRight = 0;
+        let operandLeft = "";
+        let operator = "";
+        let operandRight = "";
+        const numbers = ["0","1","2","3","4","5","6","7","8","9"];
+        const operators = ["+","-","*","/"];
+
+        const operandLeftDisplay = document.querySelector(".operand-left");
+        const operatorDisplay = document.querySelector(".operator");
+        const operandRightDisplay = document.querySelector(".operand-right");
+
+        let lastAction = undefined;
+
+        function clear()
+        {
+            operandLeft = "";
+            operator = "";
+            operandRight = "";
+            operandLeftDisplay.textContent = "Enter values";
+            operatorDisplay.textContent = "";
+            operandRightDisplay.textContent = "";
+        }
 
         function add(l, r)
         {
-            return l + r;
+            return Number(l) + Number(r);
         }
 
         function subtract(l, r)
         {
-            return l - r;
+            return Number(l) - Number(r);
         }
 
         function multiply(l, r)
         {
-            return l * r;
+            return Number(l) * Number(r);
         }
 
         function divide(l, r)
         {
-            return l / r;
+            return Number(l) / Number(r);
         }
 
         function operate(l, operator, r)
@@ -95,6 +115,96 @@
                 default:
                     return NaN;
             }
+        }
+
+        function addDigit(digit) {
+            if(operator != "")
+            {
+                operandRight += digit;
+                operandRightDisplay.textContent = operandRight;
+            }
+            else
+            {
+                if(lastAction === evaluate)
+                {
+                    operandLeft = "";
+                }
+
+                operandLeft += digit;
+                operandLeftDisplay.textContent = operandLeft;
+            }
+        }
+
+        function addOperator(op) {
+            // Evaluate if user tries to enter a second operator
+            if(op)
+            {
+                evaluate();
+            }
+
+            operator = op;
+            operatorDisplay.textContent = operator;
+        }
+
+        function evaluate() {
+            if(operandLeft && operator && operandRight)
+            {
+                // Catch divide by zero
+                if(operator === "/" && operandRight === "0")
+                {
+                    operandLeft = "";
+                    operandLeftDisplay.textContent = "ERROR";
+                }
+                else
+                {
+                    operandLeft = operate(operandLeft, operator, operandRight);
+                    operandLeftDisplay.textContent = operandLeft;
+                }
+
+                operator = "";
+                operatorDisplay.textContent = "";
+
+                operandRight = "";
+                operandRightDisplay.textContent = "";
+            }
+            else
+            {
+                console.log("Cannot evaluate this.");
+            }
+        }
+
+        // Get events from things
+        const buttons = document.querySelectorAll("button");
+
+        for(let i = 0; i < buttons.length; ++i)
+        {
+            buttons[i].addEventListener("click", (event) => {
+                console.log(buttons[i].textContent);
+                if(numbers.includes(buttons[i].textContent))
+                {
+                    addDigit(buttons[i].textContent);
+                    lastAction = addDigit;
+                }
+                else if(operators.includes(buttons[i].textContent))
+                {
+                    addOperator(buttons[i].textContent);
+                    lastAction = addOperator;
+                }
+                else if(buttons[i].textContent === "=")
+                {
+                    evaluate();
+                    lastAction = evaluate;
+                }
+                else if(buttons[i].textContent === "C")
+                {
+                    clear();
+                    lastAction = clear;
+                }
+                else
+                {
+                    console.log("Invalid input!");
+                }
+            });
         }
 
     </script>
