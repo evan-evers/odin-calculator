@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <h1>CALCULATOR</h1>
+
+        <div class = "display">
+            <p>Display!</p>
+        </div>
+
+        <div class = "calculator">
+            <div class = "calc-numbers">
+                <div class = "number-row">
+                    <button>7</button>
+                    <button>8</button>
+                    <button>9</button>
+                </div>
+                <div class = "number-row">
+                    <button>4</button>
+                    <button>5</button>
+                    <button>6</button>
+                </div>
+                <div class = "number-row">
+                    <button>1</button>
+                    <button>2</button>
+                    <button>3</button>
+                </div>
+                <div class = 'number-row'>
+                    <button>0</button>
+                    
+                </div>
+            </div>
+            <div class = 'op-row'>
+                <button>+</button>
+                <button>-</button>
+                <button>*</button>
+                <button>/</button>
+                <button>=</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        let operandLeft = 0;
+        let operator = "+";
+        let operandRight = 0;
+
+        function add(l, r)
+        {
+            return l + r;
+        }
+
+        function subtract(l, r)
+        {
+            return l - r;
+        }
+
+        function multiply(l, r)
+        {
+            return l * r;
+        }
+
+        function divide(l, r)
+        {
+            return l / r;
+        }
+
+        function operate(l, operator, r)
+        {
+            switch(operator)
+            {
+                case("+"):
+                    return add(l, r);
+                break;
+
+                case("-"):
+                    return subtract(l, r);
+                break;
+
+                case("*"):
+                    return multiply(l, r);
+                break;
+
+                case("/"):
+                    return divide(l, r);
+                break;
+
+                default:
+                    return NaN;
+            }
+        }
+
+    </script>
+</body>
+</html>
